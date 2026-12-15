@@ -72,7 +72,6 @@ def detail_and_downloads(page, base):
     expect(thumb).to_be_focused()
     page.goto(base + '#project/banci/downloads')
     expect(page.locator('.closed-notice')).to_contain_text('源码不公开')
-    expect(page.locator('.download-item a')).to_have_attribute('href', 'https://github.com/philo-max/portfolio/releases/download/downloads-v1/BanCi-v0.1.0-beta.apk')
     expect(page.locator('#project-downloads')).to_be_focused()
     page.goto(base + '#downloads')
     expect(page.locator('.download-row:not(.head)')).to_have_count(14)
@@ -124,6 +123,22 @@ def release_versions(page, base):
     page.goto(base + '#project/lightyear-camera/downloads')
     expect(page.locator('.version-pill')).to_have_text('v1.0.0')
     expect(page.locator('#project-downloads').get_by_text('GitHub 发布标签为 v1.0.0，安装后显示 v0.1.0。', exact=False)).to_have_count(2)
+
+    apk_release = 'https://github.com/philo-max/portfolio/releases/download/downloads-v1/'
+    apps = (
+        ('banci', '下载伴词 APK (v0.3.0)', 'BanCi-v0.3.0.apk'),
+        ('eiheiaha', '下载诶嘿啊哈 APK (v1.2.0)', 'EiHeiAHa-v1.2.0.apk'),
+    )
+    for slug, label, filename in apps:
+        page.goto(base + f'#project/{slug}/downloads')
+        expect(page.locator('.download-item a')).to_have_attribute('href', apk_release + filename)
+        expect(page.get_by_role('link', name=label, exact=True)).to_be_visible()
+        expect(page.locator('.closed-notice')).to_contain_text('源码不公开')
+
+    page.goto(base + '#downloads')
+    page.get_by_role('button', name='Android', exact=True).click()
+    for _, label, filename in apps:
+        expect(page.get_by_role('link', name=label, exact=True)).to_have_attribute('href', apk_release + filename)
 
 
 def mobile(page, base):

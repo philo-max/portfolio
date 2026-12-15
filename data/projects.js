@@ -190,17 +190,17 @@ window.PORTFOLIO_PROJECTS = [
     highlights: [
       '纯原生 Android Java 8 与 Canvas 渲染实现，零第三方运行时依赖',
       '私有缓存 v1→v2 平滑升级，单项严格限额，无广告与统计 SDK',
-      '当前 v0.3.0 规划商业化发行中，下载中心先行提供 v0.1.0 早期体验测试版 APK'
+      'v0.3.0 播放器体验版已开放下载，源码不公开'
     ],
     gallery: [],
     downloads: [
       {
-        label: '下载早期体验测试版 APK (v0.1.0-beta)',
+        label: '下载伴词 APK (v0.3.0)',
         platform: 'Android APK',
-        version: 'v0.1.0-beta',
-        size: '53 KB',
-        note: 'v0.1.0 公开体验包（当前产品线已内部迭代至 v0.3.0 播放器体验版，后续版本待正式发行）',
-        url: 'https://github.com/philo-max/portfolio/releases/download/downloads-v1/BanCi-v0.1.0-beta.apk'
+        version: 'v0.3.0',
+        size: '94.6 KB',
+        note: 'Android 8.0+ 公开体验包，支持通用歌词显示与桌面悬浮窗',
+        url: 'https://github.com/philo-max/portfolio/releases/download/downloads-v1/BanCi-v0.3.0.apk'
       }
     ]
   },
@@ -277,19 +277,19 @@ window.PORTFOLIO_PROJECTS = [
     highlights: [
       '构建包含 9 套自动化规则、触屏适配、WS 房间非法落子与小屏布局回归测试',
       '切后台自动暂停状态并妥善处理物理返回键两步退出确认',
-      '当前提供 v1.1.0 娱乐合集体验包下载，v1.2.0 持续完善联机与玩法矩阵'
+      'v1.2.0 口袋游乐场体验版已开放下载，源码不公开'
     ],
     gallery: [
       { src: './media/projects/eiheiaha-lobby.png', caption: 'v1.2.0 口袋游乐场大厅界面预览' }
     ],
     downloads: [
       {
-        label: '下载娱乐合集体验包 APK (v1.1.0)',
+        label: '下载诶嘿啊哈 APK (v1.2.0)',
         platform: 'Android APK',
-        version: 'v1.1.0',
-        size: '1.27 MB',
-        note: 'Android 7.0+ 公开体验包，内含多款离线小游戏；展示版本 v1.2.0 暂未提供公开下载',
-        url: 'https://github.com/philo-max/portfolio/releases/download/downloads-v1/EiHeiAHa-v1.1.0.apk'
+        version: 'v1.2.0',
+        size: '1.31 MB',
+        note: 'Android 7.0+ 公开体验包，内含多款离线小游戏',
+        url: 'https://github.com/philo-max/portfolio/releases/download/downloads-v1/EiHeiAHa-v1.2.0.apk'
       }
     ]
   },

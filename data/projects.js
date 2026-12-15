@@ -44,7 +44,7 @@ window.PORTFOLIO_PROJECTS = [
         platform: 'Android APK',
         version: 'v1.0.0',
         size: '2.00 MB',
-        note: 'R8 压缩精简正式版，支持 Android 8.0+，包名 com.spectradesk.camera',
+        note: 'R8 压缩精简正式版，支持 Android 8.0+。GitHub 发布标签为 v1.0.0，安装后显示 v0.1.0。',
         url: 'https://github.com/philo-max/spectradesk-android/releases/download/v1.0.0/LightYear-Camera-v1.0.0.apk'
       },
       {
@@ -52,7 +52,7 @@ window.PORTFOLIO_PROJECTS = [
         platform: 'Android APK',
         version: 'v1.0.0',
         size: '18.0 MB',
-        note: '包含完整调试日志输出，供设备兼容性排查使用',
+        note: '含完整调试日志，供兼容性排查。GitHub 发布标签为 v1.0.0，安装后显示 v0.1.0。',
         url: 'https://github.com/philo-max/spectradesk-android/releases/download/v1.0.0/LightYear-Camera-v1.0.0-debug.apk'
       }
     ]
@@ -152,12 +152,12 @@ window.PORTFOLIO_PROJECTS = [
         url: 'https://github.com/philo-max/Titanhub/releases/download/v1.1.6/Titanhub-1.1.6-arm64-v8a.apk'
       },
       {
-        label: '下载 Windows x64 安装向导 (v1.0.8)',
+        label: '下载 Windows x64 安装向导 (v1.1.2)',
         platform: 'Windows EXE',
-        version: 'v1.0.8',
+        version: 'v1.1.2',
         size: '104.3 MB',
-        note: 'Electron 34 桌面安装版，内置本地服务与快捷键播放控制',
-        url: 'https://github.com/philo-max/Titanhub/releases/download/v1.0.8/Titanhub-Setup-1.0.8-x64.exe'
+        note: '最新公开 Windows x64 安装包；修复使用 TUN 代理时的桌面连接问题，覆盖升级保留本地资料',
+        url: 'https://github.com/philo-max/Titanhub/releases/download/v1.1.2/Titanhub-Setup-1.1.2-x64.exe'
       }
     ]
   },
@@ -288,7 +288,7 @@ window.PORTFOLIO_PROJECTS = [
         platform: 'Android APK',
         version: 'v1.1.0',
         size: '1.27 MB',
-        note: 'Android 7.0+，包名 cn.eiheiaha.boardgame，内含多款纯离线小游戏',
+        note: 'Android 7.0+ 公开体验包，内含多款离线小游戏；展示版本 v1.2.0 暂未提供公开下载',
         url: 'https://github.com/philo-max/portfolio/releases/download/downloads-v1/EiHeiAHa-v1.1.0.apk'
       }
     ]
@@ -624,19 +624,19 @@ window.PORTFOLIO_PROJECTS = [
     catSlug: 'tools',
     status: 'prototype',
     statusLabel: '原型验证 · 闭源',
-    version: 'v0.2.0',
-    platform: 'Mobile Web / Node.js 24',
-    platformTags: ['Mobile WebRTC'],
+    version: 'v0.3.0',
+    platform: 'Android 8.0+ / Mobile Web',
+    platformTags: ['Android', 'Mobile WebRTC'],
     featured: false,
     tone: 'ink',
     coverKind: 'phone',
     coverImg: './media/projects/ying-live-immersive.png',
-    coverCaption: 'WebRTC 一对六直连 · 两步开播 · 竖屏沉浸换台',
-    tagline: '面向手机浏览器的轻量实时直播 MVP：独创两步确认防误露脸开播流、450ms 手势防抖竖屏换台与严格轨道生命周期清理。',
-    summary: '独立设计的移动端 WebRTC + WebSocket 直播技术原型。支持示例频道与真实摄像头开播（1 主播直连最多 6 位观众），重点打磨了“预览确认 → 正式开播”的两步隐私保护、观众竖屏上下滑换台与离房媒体轨道彻底释放机制。',
-    tags: ['WebRTC', 'WebSocket', 'Node.js 24', 'Mobile Web', 'Playwright'],
+    coverCaption: 'Android 独立原型 · 两步开播 · 竖屏沉浸换台',
+    tagline: '从移动网页演进到可独立运行的 Android 直播原型，保留两步确认开播和竖屏滑动换台。',
+    summary: 'v0.3.0 新增 Android 独立原型，无需另起 Node 服务即可在设备上体验。摄像头只在主动开启本机预览后使用，确认画面后再开播。默认分享链接仅在同一设备有效；跨手机互动需要连接另行部署的兼容 HTTPS 服务。',
+    tags: ['Android', 'WebRTC', 'WebSocket', 'Mobile Web', 'Playwright'],
     repoUrl: '',
-    positioning: '用于验证移动端浏览器环境下的音视频采集生命周期、竖屏沉浸交互手势防抖与信令状态一致性，克制界定测试边界。',
+    positioning: '验证移动网页与 Android 上的音视频采集、竖屏手势和直播信令，区分单机体验与跨设备联机。',
     features: [
       '两步防误开播：第一步仅本地开启摄像头预览，检查环境后再确认创建房间并推流',
       '观众竖屏沉浸模式：450ms 手势防抖切台，聊天滚屏与底部视频控件区智能隔离手势',
@@ -644,12 +644,12 @@ window.PORTFOLIO_PROJECTS = [
       '配套单元/集成测试与合成摄像头 Playwright 浏览器自动化验收报告'
     ],
     highlights: [
-      '文档清晰标注 P2P 架构人数上限与 TURN/SFU 演进路线，不画虚构指标',
-      '支持局域网与自备 HTTPS 证书跨设备手机真机体验'
+      'Android 版可单机体验，不包含已部署的公网后台',
+      'Android v0.3.0 仅作原型展示，暂未提供公开安装包'
     ],
     gallery: [
-      { src: './media/projects/ying-live-home.png', caption: '移动端发现首页与频道分区' },
-      { src: './media/projects/ying-live-immersive.png', caption: '竖屏沉浸观看与实时弹幕聊天' }
+      { src: './media/projects/ying-live-home.png', caption: '早期 Web 原型：发现首页与频道分区' },
+      { src: './media/projects/ying-live-immersive.png', caption: '早期 Web 原型：竖屏沉浸观看与实时聊天' }
     ],
     downloads: []
   },

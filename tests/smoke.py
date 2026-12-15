@@ -60,7 +60,10 @@ def detail_and_downloads(page, base):
     page.goto(base + '#project/lightyear-camera')
     expect(page.locator('.detail-title')).to_contain_text('光年相机')
     expect(page.locator('.detail-stage-preview img').first).to_be_visible()
-    assert page.locator('.detail-stage-preview img').first.evaluate('(img) => img.complete && img.naturalWidth > 0')
+    page.wait_for_function('''() => {
+        const image = document.querySelector('.detail-stage-preview img');
+        return image?.complete && image.naturalWidth > 0;
+    }''')
     thumb = page.get_by_role('button', name='放大：实时取景与底部参数控制')
     thumb.click()
     expect(page.get_by_role('dialog')).to_be_visible()
@@ -105,6 +108,24 @@ def legacy_and_journal(page, base):
     expect(page.get_by_role('heading', level=1)).to_have_text('作品未找到')
 
 
+def release_versions(page, base):
+    page.goto(base + '#project/titanhub/downloads')
+    android = page.get_by_role('link', name='下载 Android arm64-v8a 安装包 (v1.1.6)', exact=True)
+    windows = page.get_by_role('link', name='下载 Windows x64 安装向导 (v1.1.2)', exact=True)
+    expect(android).to_have_attribute('href', 'https://github.com/philo-max/Titanhub/releases/download/v1.1.6/Titanhub-1.1.6-arm64-v8a.apk')
+    expect(windows).to_have_attribute('href', 'https://github.com/philo-max/Titanhub/releases/download/v1.1.2/Titanhub-Setup-1.1.2-x64.exe')
+
+    page.goto(base + '#project/ying-live')
+    expect(page.locator('.version-pill')).to_have_text('v0.3.0')
+    expect(page.locator('.detail-meta-strip')).to_contain_text('Android 8.0+')
+    expect(page.get_by_text('暂未提供公开安装包。', exact=True)).to_be_visible()
+    expect(page.get_by_role('link', name='查看公开仓库')).to_have_count(0)
+
+    page.goto(base + '#project/lightyear-camera/downloads')
+    expect(page.locator('.version-pill')).to_have_text('v1.0.0')
+    expect(page.locator('#project-downloads').get_by_text('GitHub 发布标签为 v1.0.0，安装后显示 v0.1.0。', exact=False)).to_have_count(2)
+
+
 def mobile(page, base):
     for route in ('#home', '#work', '#project/lightyear-camera', '#downloads', '#aigc', '#journal'):
         page.goto(base + route)
@@ -131,7 +152,7 @@ def main():
                 channel = os.environ.get('PORTFOLIO_BROWSER')
                 browser = pw.chromium.launch(headless=True, channel=channel)
                 errors = []
-                for case, width in [(home_and_filters, 1440), (detail_and_downloads, 1440), (legacy_and_journal, 1440), (mobile, 320)]:
+                for case, width in [(home_and_filters, 1440), (detail_and_downloads, 1440), (legacy_and_journal, 1440), (release_versions, 1440), (mobile, 320)]:
                     page = browser.new_page(viewport={'width': width, 'height': 900}, reduced_motion='reduce')
                     page.route('https://fonts.googleapis.com/**', lambda route: route.abort())
                     page.on('pageerror', lambda error: errors.append(str(error)))
